@@ -1,0 +1,333 @@
+{
+  "claim_boundary": "Tensor-network simulation of the staged native-fswap-cz circuit. This is a large-L classical reference for local observables, not an ITensorMPS TDVP chi=4096 Hamiltonian benchmark.",
+  "config": {
+    "chemical_potential": 0.0,
+    "circuit_family": "native-fswap-cz",
+    "dt": 0.2,
+    "hopping": 1.0,
+    "interaction_u": -2.0,
+    "measured": false,
+    "mitigation": {
+      "dd_scheduling_method": "alap",
+      "dd_sequence": "XY4",
+      "decay_confidence": 0.5,
+      "decay_recovery": true,
+      "dynamical_decoupling": true,
+      "layout_selection": true,
+      "pauli_twirling": true,
+      "readout_calibration_shots_per_state": 16384,
+      "readout_correction": true,
+      "symmetry_postselection": false,
+      "twirl_randomizations": 10,
+      "twirl_strategy": "active-accum",
+      "zne_extrapolator": "linear",
+      "zne_fold_scope": "global",
+      "zne_mitigation": false,
+      "zne_noise_factors": [
+        1
+      ]
+    },
+    "shots": 4096,
+    "sites": 30,
+    "steps": 8,
+    "twirls": 8,
+    "vacancy_site": null
+  },
+  "global": {
+    "mean_double_occupancy": 0.19352965155584892,
+    "mean_nn_charge_correlation": null,
+    "mean_nn_spin_correlation": null,
+    "staggered_charge": -0.0003520064353236966,
+    "staggered_spin": -0.04338923626520514,
+    "total_charge": 29.999999999999993,
+    "total_spin": 1.496112223553503e-07,
+    "vacancy_charge": null
+  },
+  "mps": {
+    "cutoff": 1e-10,
+    "elapsed_seconds": 101.80890511799953,
+    "library": "quimb",
+    "max_bond_observed": 128,
+    "max_bond_requested": 128,
+    "step_diagnostics": [
+      {
+        "max_bond_observed": 8,
+        "step": 1
+      },
+      {
+        "max_bond_observed": 64,
+        "step": 2
+      },
+      {
+        "max_bond_observed": 128,
+        "step": 3
+      },
+      {
+        "max_bond_observed": 128,
+        "step": 4
+      },
+      {
+        "max_bond_observed": 128,
+        "step": 5
+      },
+      {
+        "max_bond_observed": 128,
+        "step": 6
+      },
+      {
+        "max_bond_observed": 128,
+        "step": 7
+      },
+      {
+        "max_bond_observed": 128,
+        "step": 8
+      }
+    ]
+  },
+  "nearest_neighbor_charge_correlation": null,
+  "nearest_neighbor_spin_correlation": null,
+  "reference_kind": "quimb_mps_native_fswap_cz_circuit",
+  "reference_source": "mps_reference_fermi_hubbard.py",
+  "site_rows": [
+    {
+      "charge": 0.9997368858925726,
+      "double_occupancy": 0.20224402375393863,
+      "n_down": 0.4657477501225839,
+      "n_up": 0.5339891357699887,
+      "site": 0,
+      "spin": 0.06824138564740484
+    },
+    {
+      "charge": 0.9990055221861318,
+      "double_occupancy": 0.18444128399335688,
+      "n_down": 0.34545268744292845,
+      "n_up": 0.6535528347432034,
+      "site": 1,
+      "spin": 0.3081001473002749
+    },
+    {
+      "charge": 1.0006985883298023,
+      "double_occupancy": 0.14150768884732967,
+      "n_down": 0.45918384596250994,
+      "n_up": 0.5415147423672924,
+      "site": 2,
+      "spin": 0.08233089640478242
+    },
+    {
+      "charge": 1.0005651167506102,
+      "double_occupancy": 0.19271547138843517,
+      "n_down": 0.47427476542544655,
+      "n_up": 0.5262903513251637,
+      "site": 3,
+      "spin": 0.05201558589971711
+    },
+    {
+      "charge": 1.0005104551604198,
+      "double_occupancy": 0.19158907040471304,
+      "n_down": 0.516240862317077,
+      "n_up": 0.4842695928433428,
+      "site": 4,
+      "spin": -0.03197126947373419
+    },
+    {
+      "charge": 0.9996063995514515,
+      "double_occupancy": 0.19562109310620426,
+      "n_down": 0.47920968592614116,
+      "n_up": 0.5203967136253104,
+      "site": 5,
+      "spin": 0.04118702769916921
+    },
+    {
+      "charge": 0.997848432953312,
+      "double_occupancy": 0.19800165119771845,
+      "n_down": 0.5181486401053962,
+      "n_up": 0.47969979284791586,
+      "site": 6,
+      "spin": -0.03844884725748032
+    },
+    {
+      "charge": 1.0022150547999016,
+      "double_occupancy": 0.20172987122242303,
+      "n_down": 0.48163149809502903,
+      "n_up": 0.5205835567048724,
+      "site": 7,
+      "spin": 0.03895205860984341
+    },
+    {
+      "charge": 0.9998272768880916,
+      "double_occupancy": 0.19973721634996752,
+      "n_down": 0.5199754611405448,
+      "n_up": 0.47985181574754676,
+      "site": 8,
+      "spin": -0.040123645392998064
+    },
+    {
+      "charge": 1.000929699628816,
+      "double_occupancy": 0.20012860349285647,
+      "n_down": 0.47992464093009857,
+      "n_up": 0.5210050586987174,
+      "site": 9,
+      "spin": 0.041080417768618815
+    },
+    {
+      "charge": 0.9991387906770434,
+      "double_occupancy": 0.1995158456286019,
+      "n_down": 0.5192625968404176,
+      "n_up": 0.4798761938366257,
+      "site": 10,
+      "spin": -0.039386403003791925
+    },
+    {
+      "charge": 1.0030626277343564,
+      "double_occupancy": 0.20133087764176422,
+      "n_down": 0.4819253407542541,
+      "n_up": 0.5211372869801024,
+      "site": 11,
+      "spin": 0.03921194622584834
+    },
+    {
+      "charge": 1.0003130657775885,
+      "double_occupancy": 0.19938526355962213,
+      "n_down": 0.520849060137321,
+      "n_up": 0.4794640056402675,
+      "site": 12,
+      "spin": -0.04138505449705354
+    },
+    {
+      "charge": 1.0002170981875205,
+      "double_occupancy": 0.19912517545728076,
+      "n_down": 0.47898831850881707,
+      "n_up": 0.5212287796787034,
+      "site": 13,
+      "spin": 0.042240461169886334
+    },
+    {
+      "charge": 1.0004717892827704,
+      "double_occupancy": 0.19912347838557967,
+      "n_down": 0.5217229011127461,
+      "n_up": 0.47874888817002426,
+      "site": 14,
+      "spin": -0.04297401294272185
+    },
+    {
+      "charge": 1.0002845293374767,
+      "double_occupancy": 0.1991307583935959,
+      "n_down": 0.4788206224760517,
+      "n_up": 0.5214639068614251,
+      "site": 15,
+      "spin": 0.04264328438537335
+    },
+    {
+      "charge": 0.9995787941637355,
+      "double_occupancy": 0.1987598641454898,
+      "n_down": 0.521456912909563,
+      "n_up": 0.4781218812541725,
+      "site": 16,
+      "spin": -0.04333503165539049
+    },
+    {
+      "charge": 0.9987414457138267,
+      "double_occupancy": 0.198304460012815,
+      "n_down": 0.47793285199907287,
+      "n_up": 0.5208085937147539,
+      "site": 17,
+      "spin": 0.04287574171568098
+    },
+    {
+      "charge": 0.9982750595054322,
+      "double_occupancy": 0.1981064173793971,
+      "n_down": 0.5206488486271008,
+      "n_up": 0.4776262108783313,
+      "site": 18,
+      "spin": -0.04302263774876952
+    },
+    {
+      "charge": 0.9990093880751707,
+      "double_occupancy": 0.1985563710223482,
+      "n_down": 0.478500975819592,
+      "n_up": 0.5205084122555786,
+      "site": 19,
+      "spin": 0.042007436435986645
+    },
+    {
+      "charge": 0.9997001926527094,
+      "double_occupancy": 0.1993208054372618,
+      "n_down": 0.5202496567648507,
+      "n_up": 0.47945053588785874,
+      "site": 20,
+      "spin": -0.040799120876991946
+    },
+    {
+      "charge": 1.0004943054660806,
+      "double_occupancy": 0.20009169062985327,
+      "n_down": 0.48013916477237584,
+      "n_up": 0.5203551406937047,
+      "site": 21,
+      "spin": 0.04021597592132886
+    },
+    {
+      "charge": 0.9977995533554411,
+      "double_occupancy": 0.19948874215375167,
+      "n_down": 0.5182862180634,
+      "n_up": 0.47951333529204115,
+      "site": 22,
+      "spin": -0.038772882771358874
+    },
+    {
+      "charge": 1.0021148583834494,
+      "double_occupancy": 0.20004971496842855,
+      "n_down": 0.4816585310948981,
+      "n_up": 0.5204563272885512,
+      "site": 23,
+      "spin": 0.03879779619365309
+    },
+    {
+      "charge": 1.0004023428589344,
+      "double_occupancy": 0.19593813893440545,
+      "n_down": 0.5207595901191224,
+      "n_up": 0.47964275273981194,
+      "site": 24,
+      "spin": -0.04111683737931049
+    },
+    {
+      "charge": 0.9994744161182698,
+      "double_occupancy": 0.1910586096574835,
+      "n_down": 0.4837082840238166,
+      "n_up": 0.5157661320944532,
+      "site": 25,
+      "spin": 0.03205784807063661
+    },
+    {
+      "charge": 0.9994252810917121,
+      "double_occupancy": 0.1921380552548328,
+      "n_down": 0.5257053578148176,
+      "n_up": 0.4737199232768945,
+      "site": 26,
+      "spin": -0.05198543453792315
+    },
+    {
+      "charge": 0.9992986415032958,
+      "double_occupancy": 0.14080846372686354,
+      "n_down": 0.5408050907708188,
+      "n_up": 0.45849355073247694,
+      "site": 27,
+      "spin": -0.0823115400383419
+    },
+    {
+      "charge": 1.0009933948805796,
+      "double_occupancy": 0.18543460430608222,
+      "n_down": 0.6545414842838542,
+      "n_up": 0.3464519105967254,
+      "site": 28,
+      "spin": -0.30808957368712875
+    },
+    {
+      "charge": 1.000260993093498,
+      "double_occupancy": 0.2025062362230664,
+      "n_down": 0.5342482808337428,
+      "n_up": 0.46601271225975516,
+      "site": 29,
+      "spin": -0.0682355685739876
+    }
+  ]
+}

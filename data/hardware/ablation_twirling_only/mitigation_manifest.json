@@ -1,0 +1,65 @@
+{
+  "circuit_family": "native-fswap-cz",
+  "resource_skeleton": false,
+  "runtime_sampler_options": {
+    "twirling": {
+      "enable_gates": true,
+      "num_randomizations": 8,
+      "strategy": "active-accum"
+    }
+  },
+  "layout_selection": {
+    "enabled": true,
+    "strategy": "quality-chain / avoid high-error qubits when backend properties are available"
+  },
+  "dynamical_decoupling": {
+    "enabled": false,
+    "sequence": "XY4",
+    "scheduling_method": "alap"
+  },
+  "pauli_twirling": {
+    "enabled": true,
+    "randomizations": 8,
+    "shots_per_randomization": 512,
+    "strategy": "active-accum"
+  },
+  "zero_noise_extrapolation": {
+    "enabled": false,
+    "implementation": "client-side global circuit folding for SamplerV2 counts",
+    "noise_factors": [
+      1,
+      3
+    ],
+    "extrapolator": "linear",
+    "fold_scope": "global",
+    "runtime_native_zne": false,
+    "note": "SamplerOptions expose DD and twirling in this SamplerV2 workflow, not Estimator-style resilience.zne."
+  },
+  "readout_correction": {
+    "enabled": true,
+    "model": "independent per-qubit asymmetric assignment matrix",
+    "calibration_circuits": 2,
+    "shots_per_calibration_state": 4096
+  },
+  "decay_recovery": {
+    "enabled": true,
+    "confidence": 0.5,
+    "echo_steps": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "echo_circuit_count": 5,
+    "echo_convention": "U_dagger(k) U(k), with a barrier at the echo boundary"
+  },
+  "symmetry_postselection": {
+    "enabled": false,
+    "conserved_quantities": [
+      "N_up",
+      "N_down"
+    ],
+    "used_for_headline": false
+  }
+}

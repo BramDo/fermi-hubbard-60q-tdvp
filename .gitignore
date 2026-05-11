@@ -1,0 +1,9 @@
+.venv/
+.julia_depot/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+results_recomputed/
+results_new_hardware/
+data/reference/itensormps_tdvp_chi128/
