@@ -1,0 +1,278 @@
+{
+  "records": [
+    {
+      "circuit_metadata": {
+        "circuit_family": "native-fswap-cz",
+        "echo_convention": null,
+        "echo_steps": null,
+        "logical_forward_steps": 30,
+        "resource_skeleton": false,
+        "role": "main",
+        "zne_extrapolator": "linear",
+        "zne_fold_scope": "global",
+        "zne_noise_factor": 1
+      },
+      "exported_summary": {
+        "clbits": 120,
+        "depth": 601,
+        "operation_counts": {
+          "barrier": 121,
+          "cx": 17880,
+          "measure": 120,
+          "u1": 7080,
+          "u2": 10680,
+          "u3": 12480
+        },
+        "qubits": 120,
+        "size": 48240,
+        "two_qubit_count": 17880,
+        "two_qubit_depth": 300
+      },
+      "group": "main",
+      "index": 0,
+      "logical_summary": {
+        "clbits": 120,
+        "depth": 182,
+        "operation_counts": {
+          "barrier": 121,
+          "cz": 1800,
+          "measure": 120,
+          "rz": 3600,
+          "rzz": 1800,
+          "swap": 1800,
+          "x": 60,
+          "xx_plus_yy": 3540
+        },
+        "qubits": 120,
+        "size": 12720,
+        "two_qubit_count": 8940,
+        "two_qubit_depth": 150
+      },
+      "path": "qasm/main_00_main.qasm",
+      "qasm": {
+        "basis": "qelib",
+        "contains_custom_xx_plus_yy": false,
+        "contains_rzz": false,
+        "contains_swap": false,
+        "optimization_level": 1,
+        "parse_check": true,
+        "parse_ok": true,
+        "parsed_summary": {
+          "clbits": 120,
+          "depth": 601,
+          "operation_counts": {
+            "barrier": 121,
+            "cx": 17880,
+            "measure": 120,
+            "u1": 7080,
+            "u2": 10680,
+            "u3": 12480
+          },
+          "qubits": 120,
+          "size": 48240,
+          "two_qubit_count": 17880,
+          "two_qubit_depth": 300
+        },
+        "qasm_characters": 919213
+      },
+      "role": "main",
+      "shots": 4096
+    },
+    {
+      "circuit_metadata": {
+        "calibration_state": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "role": "readout_all0"
+      },
+      "exported_summary": {
+        "clbits": 120,
+        "depth": 1,
+        "operation_counts": {
+          "barrier": 1,
+          "measure": 120
+        },
+        "qubits": 120,
+        "size": 120,
+        "two_qubit_count": 0,
+        "two_qubit_depth": 0
+      },
+      "group": "readout",
+      "index": 0,
+      "logical_summary": {
+        "clbits": 120,
+        "depth": 1,
+        "operation_counts": {
+          "barrier": 1,
+          "measure": 120
+        },
+        "qubits": 120,
+        "size": 120,
+        "two_qubit_count": 0,
+        "two_qubit_depth": 0
+      },
+      "path": "qasm/readout_00_readout_all0.qasm",
+      "qasm": {
+        "basis": "qelib",
+        "contains_custom_xx_plus_yy": false,
+        "contains_rzz": false,
+        "contains_swap": false,
+        "optimization_level": 1,
+        "parse_check": true,
+        "parse_ok": true,
+        "parsed_summary": {
+          "clbits": 120,
+          "depth": 1,
+          "operation_counts": {
+            "barrier": 1,
+            "measure": 120
+          },
+          "qubits": 120,
+          "size": 120,
+          "two_qubit_count": 0,
+          "two_qubit_depth": 0
+        },
+        "qasm_characters": 4063
+      },
+      "role": "readout_all0",
+      "shots": 4096
+    },
+    {
+      "circuit_metadata": {
+        "calibration_state": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "role": "readout_all1"
+      },
+      "exported_summary": {
+        "clbits": 120,
+        "depth": 2,
+        "operation_counts": {
+          "barrier": 1,
+          "measure": 120,
+          "u3": 120
+        },
+        "qubits": 120,
+        "size": 240,
+        "two_qubit_count": 0,
+        "two_qubit_depth": 0
+      },
+      "group": "readout",
+      "index": 1,
+      "logical_summary": {
+        "clbits": 120,
+        "depth": 2,
+        "operation_counts": {
+          "barrier": 1,
+          "measure": 120,
+          "x": 120
+        },
+        "qubits": 120,
+        "size": 240,
+        "two_qubit_count": 0,
+        "two_qubit_depth": 0
+      },
+      "path": "qasm/readout_01_readout_all1.qasm",
+      "qasm": {
+        "basis": "qelib",
+        "contains_custom_xx_plus_yy": false,
+        "contains_rzz": false,
+        "contains_swap": false,
+        "optimization_level": 1,
+        "parse_check": true,
+        "parse_ok": true,
+        "parsed_summary": {
+          "clbits": 120,
+          "depth": 2,
+          "operation_counts": {
+            "barrier": 1,
+            "measure": 120,
+            "u3": 120
+          },
+          "qubits": 120,
+          "size": 240,
+          "two_qubit_count": 0,
+          "two_qubit_depth": 0
+        },
+        "qasm_characters": 6353
+      },
+      "role": "readout_all1",
+      "shots": 4096
+    },
+    {
+      "circuit_metadata": {
+        "circuit_family": "native-fswap-cz",
+        "echo_convention": "U_dagger(k) U(k) with a barrier at the echo boundary",
+        "echo_steps": 30,
+        "logical_forward_steps": 30,
+        "logical_inverse_steps": 30,
+        "resource_skeleton": false,
+        "role": "echo",
+        "zne_extrapolator": "linear",
+        "zne_fold_scope": "global",
+        "zne_noise_factor": 1
+      },
+      "exported_summary": {
+        "clbits": 120,
+        "depth": 1201,
+        "operation_counts": {
+          "barrier": 242,
+          "cx": 35760,
+          "measure": 120,
+          "u1": 14160,
+          "u2": 21360,
+          "u3": 24960
+        },
+        "qubits": 120,
+        "size": 96360,
+        "two_qubit_count": 35760,
+        "two_qubit_depth": 600
+      },
+      "group": "echo",
+      "index": 0,
+      "logical_summary": {
+        "clbits": 120,
+        "depth": 362,
+        "operation_counts": {
+          "barrier": 242,
+          "cz": 3600,
+          "measure": 120,
+          "rz": 7200,
+          "rzz": 3600,
+          "swap": 3600,
+          "x": 60,
+          "xx_plus_yy": 7080
+        },
+        "qubits": 120,
+        "size": 25260,
+        "two_qubit_count": 17880,
+        "two_qubit_depth": 300
+      },
+      "path": "qasm/echo_00_echo.qasm",
+      "qasm": {
+        "basis": "qelib",
+        "contains_custom_xx_plus_yy": false,
+        "contains_rzz": false,
+        "contains_swap": false,
+        "optimization_level": 1,
+        "parse_check": true,
+        "parse_ok": true,
+        "parsed_summary": {
+          "clbits": 120,
+          "depth": 1201,
+          "operation_counts": {
+            "barrier": 242,
+            "cx": 35760,
+            "measure": 120,
+            "u1": 14160,
+            "u2": 21360,
+            "u3": 24960
+          },
+          "qubits": 120,
+          "size": 96360,
+          "two_qubit_count": 35760,
+          "two_qubit_depth": 600
+        },
+        "qasm_characters": 1842842
+      },
+      "role": "echo",
+      "shots": 4096
+    }
+  ]
+}

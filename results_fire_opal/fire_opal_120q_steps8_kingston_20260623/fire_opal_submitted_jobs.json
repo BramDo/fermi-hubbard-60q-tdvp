@@ -1,0 +1,359 @@
+{
+  "backend": "ibm_kingston",
+  "credential_source": {
+    "account": "default-ibm-cloud",
+    "source": "~/.qiskit/qiskit-ibm.json"
+  },
+  "groups": {
+    "echo": {
+      "action_id": "2330696",
+      "backend": "ibm_kingston",
+      "circuit_count": 1,
+      "circuit_metadata": [
+        {
+          "circuit_family": "native-fswap-cz",
+          "echo_convention": "U_dagger(k) U(k) with a barrier at the echo boundary",
+          "echo_steps": 8,
+          "logical_forward_steps": 8,
+          "logical_inverse_steps": 8,
+          "resource_skeleton": false,
+          "role": "echo",
+          "zne_extrapolator": "linear",
+          "zne_fold_scope": "global",
+          "zne_noise_factor": 1
+        }
+      ],
+      "job_id": "2330696",
+      "job_repr": "<fireopal.fire_opal_job.FireOpalJob object at 0x77425b51bc50>",
+      "qasm_records": [
+        {
+          "circuit_metadata": {
+            "circuit_family": "native-fswap-cz",
+            "echo_convention": "U_dagger(k) U(k) with a barrier at the echo boundary",
+            "echo_steps": 8,
+            "logical_forward_steps": 8,
+            "logical_inverse_steps": 8,
+            "resource_skeleton": false,
+            "role": "echo",
+            "zne_extrapolator": "linear",
+            "zne_fold_scope": "global",
+            "zne_noise_factor": 1
+          },
+          "exported_summary": {
+            "clbits": 120,
+            "depth": 321,
+            "operation_counts": {
+              "barrier": 66,
+              "cx": 9536,
+              "measure": 120,
+              "u1": 3776,
+              "u2": 5696,
+              "u3": 6656
+            },
+            "qubits": 120,
+            "size": 25784,
+            "two_qubit_count": 9536,
+            "two_qubit_depth": 160
+          },
+          "group": "echo",
+          "index": 0,
+          "logical_summary": {
+            "clbits": 120,
+            "depth": 98,
+            "operation_counts": {
+              "barrier": 66,
+              "cz": 960,
+              "measure": 120,
+              "rz": 1920,
+              "rzz": 960,
+              "swap": 960,
+              "x": 60,
+              "xx_plus_yy": 1888
+            },
+            "qubits": 120,
+            "size": 6868,
+            "two_qubit_count": 4768,
+            "two_qubit_depth": 80
+          },
+          "path": "qasm/echo_00_echo.qasm",
+          "qasm": {
+            "basis": "qelib",
+            "contains_custom_xx_plus_yy": false,
+            "contains_rzz": false,
+            "contains_swap": false,
+            "optimization_level": 1,
+            "parse_check": true,
+            "parse_ok": true,
+            "parsed_summary": {
+              "clbits": 120,
+              "depth": 321,
+              "operation_counts": {
+                "barrier": 66,
+                "cx": 9536,
+                "measure": 120,
+                "u1": 3776,
+                "u2": 5696,
+                "u3": 6656
+              },
+              "qubits": 120,
+              "size": 25784,
+              "two_qubit_count": 9536,
+              "two_qubit_depth": 160
+            },
+            "qasm_characters": 495782
+          },
+          "role": "echo",
+          "shots": 4096
+        }
+      ],
+      "result_available": true,
+      "shots": 4096,
+      "submitted": true
+    },
+    "main": {
+      "action_id": "2330694",
+      "backend": "ibm_kingston",
+      "circuit_count": 1,
+      "circuit_metadata": [
+        {
+          "circuit_family": "native-fswap-cz",
+          "echo_convention": null,
+          "echo_steps": null,
+          "logical_forward_steps": 8,
+          "resource_skeleton": false,
+          "role": "main",
+          "zne_extrapolator": "linear",
+          "zne_fold_scope": "global",
+          "zne_noise_factor": 1
+        }
+      ],
+      "job_id": "2330694",
+      "job_repr": "<fireopal.fire_opal_job.FireOpalJob object at 0x77425e73fef0>",
+      "qasm_records": [
+        {
+          "circuit_metadata": {
+            "circuit_family": "native-fswap-cz",
+            "echo_convention": null,
+            "echo_steps": null,
+            "logical_forward_steps": 8,
+            "resource_skeleton": false,
+            "role": "main",
+            "zne_extrapolator": "linear",
+            "zne_fold_scope": "global",
+            "zne_noise_factor": 1
+          },
+          "exported_summary": {
+            "clbits": 120,
+            "depth": 161,
+            "operation_counts": {
+              "barrier": 33,
+              "cx": 4768,
+              "measure": 120,
+              "u1": 1888,
+              "u2": 2848,
+              "u3": 3328
+            },
+            "qubits": 120,
+            "size": 12952,
+            "two_qubit_count": 4768,
+            "two_qubit_depth": 80
+          },
+          "group": "main",
+          "index": 0,
+          "logical_summary": {
+            "clbits": 120,
+            "depth": 50,
+            "operation_counts": {
+              "barrier": 33,
+              "cz": 480,
+              "measure": 120,
+              "rz": 960,
+              "rzz": 480,
+              "swap": 480,
+              "x": 60,
+              "xx_plus_yy": 944
+            },
+            "qubits": 120,
+            "size": 3524,
+            "two_qubit_count": 2384,
+            "two_qubit_depth": 40
+          },
+          "path": "qasm/main_00_main.qasm",
+          "qasm": {
+            "basis": "qelib",
+            "contains_custom_xx_plus_yy": false,
+            "contains_rzz": false,
+            "contains_swap": false,
+            "optimization_level": 1,
+            "parse_check": true,
+            "parse_ok": true,
+            "parsed_summary": {
+              "clbits": 120,
+              "depth": 161,
+              "operation_counts": {
+                "barrier": 33,
+                "cx": 4768,
+                "measure": 120,
+                "u1": 1888,
+                "u2": 2848,
+                "u3": 3328
+              },
+              "qubits": 120,
+              "size": 12952,
+              "two_qubit_count": 4768,
+              "two_qubit_depth": 80
+            },
+            "qasm_characters": 248939
+          },
+          "role": "main",
+          "shots": 4096
+        }
+      ],
+      "result_available": true,
+      "shots": 4096,
+      "submitted": true
+    },
+    "readout": {
+      "action_id": "2330695",
+      "backend": "ibm_kingston",
+      "circuit_count": 2,
+      "circuit_metadata": [
+        {
+          "calibration_state": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "role": "readout_all0"
+        },
+        {
+          "calibration_state": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "role": "readout_all1"
+        }
+      ],
+      "job_id": "2330695",
+      "job_repr": "<fireopal.fire_opal_job.FireOpalJob object at 0x77425ca0dcd0>",
+      "qasm_records": [
+        {
+          "circuit_metadata": {
+            "calibration_state": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "role": "readout_all0"
+          },
+          "exported_summary": {
+            "clbits": 120,
+            "depth": 1,
+            "operation_counts": {
+              "barrier": 1,
+              "measure": 120
+            },
+            "qubits": 120,
+            "size": 120,
+            "two_qubit_count": 0,
+            "two_qubit_depth": 0
+          },
+          "group": "readout",
+          "index": 0,
+          "logical_summary": {
+            "clbits": 120,
+            "depth": 1,
+            "operation_counts": {
+              "barrier": 1,
+              "measure": 120
+            },
+            "qubits": 120,
+            "size": 120,
+            "two_qubit_count": 0,
+            "two_qubit_depth": 0
+          },
+          "path": "qasm/readout_00_readout_all0.qasm",
+          "qasm": {
+            "basis": "qelib",
+            "contains_custom_xx_plus_yy": false,
+            "contains_rzz": false,
+            "contains_swap": false,
+            "optimization_level": 1,
+            "parse_check": true,
+            "parse_ok": true,
+            "parsed_summary": {
+              "clbits": 120,
+              "depth": 1,
+              "operation_counts": {
+                "barrier": 1,
+                "measure": 120
+              },
+              "qubits": 120,
+              "size": 120,
+              "two_qubit_count": 0,
+              "two_qubit_depth": 0
+            },
+            "qasm_characters": 4063
+          },
+          "role": "readout_all0",
+          "shots": 4096
+        },
+        {
+          "circuit_metadata": {
+            "calibration_state": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+            "role": "readout_all1"
+          },
+          "exported_summary": {
+            "clbits": 120,
+            "depth": 2,
+            "operation_counts": {
+              "barrier": 1,
+              "measure": 120,
+              "u3": 120
+            },
+            "qubits": 120,
+            "size": 240,
+            "two_qubit_count": 0,
+            "two_qubit_depth": 0
+          },
+          "group": "readout",
+          "index": 1,
+          "logical_summary": {
+            "clbits": 120,
+            "depth": 2,
+            "operation_counts": {
+              "barrier": 1,
+              "measure": 120,
+              "x": 120
+            },
+            "qubits": 120,
+            "size": 240,
+            "two_qubit_count": 0,
+            "two_qubit_depth": 0
+          },
+          "path": "qasm/readout_01_readout_all1.qasm",
+          "qasm": {
+            "basis": "qelib",
+            "contains_custom_xx_plus_yy": false,
+            "contains_rzz": false,
+            "contains_swap": false,
+            "optimization_level": 1,
+            "parse_check": true,
+            "parse_ok": true,
+            "parsed_summary": {
+              "clbits": 120,
+              "depth": 2,
+              "operation_counts": {
+                "barrier": 1,
+                "measure": 120,
+                "u3": 120
+              },
+              "qubits": 120,
+              "size": 240,
+              "two_qubit_count": 0,
+              "two_qubit_depth": 0
+            },
+            "qasm_characters": 6353
+          },
+          "role": "readout_all1",
+          "shots": 4096
+        }
+      ],
+      "result_available": true,
+      "shots": 4096,
+      "submitted": true
+    }
+  },
+  "qctrl_auth_source": "/mnt/c/Users/Lenna/SynologyDrive/stackexchange/get-started-with-fire-opal-on-ibm-quantum.ipynb",
+  "submitted_at_unix": 1782215211.5218625,
+  "waited_for_results": true
+}

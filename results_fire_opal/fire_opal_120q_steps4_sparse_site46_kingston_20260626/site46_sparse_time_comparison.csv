@@ -1,0 +1,5 @@
+steps,time,source,site,spin,main_occupation_raw,main_occupation_readout_corrected,notes
+4,0.8,fire_opal_120q_steps4_sparse_site46_kingston_20260626,46,up,0.45068359375,,main-only Fire Opal run; no readout correction or echo
+8,1.6,fire_opal_120q_steps8_kingston_20260623,46,up,0.495361328125,0.49576702945843576,existing Fire Opal sparse point
+16,3.2,fire_opal_120q_steps16_kingston_20260623,46,up,0.486572265625,0.48670557309503426,existing Fire Opal sparse point
+30,6.0,fire_opal_120q_steps30_kingston_20260623,46,up,0.50830078125,0.5085739877972991,existing Fire Opal sparse point

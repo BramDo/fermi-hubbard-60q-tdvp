@@ -106,6 +106,23 @@ scripts/run_hardware_60q_kingston.sh
 scripts/run_hardware_60q_kingston.sh --submit
 ```
 
+## Prepare A Fire Opal QASM Run
+
+The Q-CTRL Fire Opal route is opt-in and separate from the saved IBM/DD/twirling
+artifacts. By default it only exports parse-checked OpenQASM 2 files and a
+manifest; pass `--submit` to call Fire Opal.
+
+```bash
+scripts/run_fire_opal_60q.sh
+scripts/run_fire_opal_60q.sh --submit
+```
+
+On this machine the wrapper prefers `/home/bram/.venvs/qiskit/bin/python`,
+which already has Fire Opal installed. For submission, the runner uses
+`IBM_CLOUD_API_KEY`/`IBM_QUANTUM_CRN` if set, otherwise it reads
+`~/.qiskit/qiskit-ibm.json` account `default-ibm-cloud`. Credentials are not
+written to artifacts. See `docs/fire_opal_route.md`.
+
 ## Current Artifacts
 
 - `data/analysis/itensormps_tdvp_chi64_compare_60q8_20260511.md`

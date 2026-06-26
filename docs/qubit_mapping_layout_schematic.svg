@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Q-CTRL Fermi-Hubbard qubit mapping and snake layout schematic</title>
+  <desc id="desc">Simplified schematic of pair-interleaved Jordan-Wigner mapping, fSWAP neighbor exchange, and snake embedding on a heavy-hex style device graph.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f7f4; }
+      .panel { fill: #ffffff; stroke: #222; stroke-width: 1.5; }
+      .title { font: 700 26px Arial, sans-serif; fill: #111; }
+      .label { font: 18px Arial, sans-serif; fill: #222; }
+      .small { font: 15px Arial, sans-serif; fill: #333; }
+      .tiny { font: 13px Arial, sans-serif; fill: #333; }
+      .site { fill: #8b6fd6; stroke: #2c225c; stroke-width: 2; }
+      .up { fill: #e8505b; stroke: #8d1f28; stroke-width: 2; }
+      .down { fill: #2e91d1; stroke: #15537a; stroke-width: 2; }
+      .bad { fill: #f1b12b; stroke: #7a5100; stroke-width: 2; }
+      .unused { fill: #ffffff; stroke: #777; stroke-width: 1.4; }
+      .used { fill: #2e91d1; stroke: #15537a; stroke-width: 2; }
+      .chain { fill: none; stroke: #315d9b; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: .35; }
+      .edge { stroke: #999; stroke-width: 1.2; }
+      .arrow { stroke: #222; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .hopShort { stroke: #245c9f; stroke-width: 2; marker-end: url(#arrowBlue); fill: none; }
+      .hopLong { stroke: #245c9f; stroke-width: 2; stroke-dasharray: 5 4; marker-end: url(#arrowBlue); fill: none; }
+      .fswap { fill: #5f8f6a; stroke: #31523a; stroke-width: 2; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#222"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#245c9f"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="760"/>
+  <text class="title" x="60" y="55">Fermi-Hubbard qubit mapping and layout</text>
+  <text class="small" x="60" y="82">Simplified from the Q-CTRL paper: Jordan-Wigner, pair-interleaved ordering, fSWAP layers, snake layout on heavy-hex.</text>
+
+  <rect class="panel" x="45" y="115" width="1110" height="270" rx="6"/>
+  <text class="title" x="75" y="155">1. Pair-interleaved Jordan-Wigner mapping</text>
+  <text class="small" x="75" y="183">One lattice site maps to two qubits. The spin order alternates per site.</text>
+
+  <g transform="translate(92 218)">
+    <text class="label" x="0" y="-28">Sites</text>
+    <g>
+      <circle class="site" cx="60" cy="0" r="20"/><text class="small" x="54" y="6">0</text>
+      <circle class="site" cx="170" cy="0" r="20"/><text class="small" x="164" y="6">1</text>
+      <circle class="site" cx="280" cy="0" r="20"/><text class="small" x="274" y="6">2</text>
+      <circle class="site" cx="390" cy="0" r="20"/><text class="small" x="384" y="6">3</text>
+      <circle class="site" cx="500" cy="0" r="20"/><text class="small" x="494" y="6">4</text>
+      <circle class="site" cx="610" cy="0" r="20"/><text class="small" x="604" y="6">5</text>
+      <line class="edge" x1="80" y1="0" x2="150" y2="0"/>
+      <line class="edge" x1="190" y1="0" x2="260" y2="0"/>
+      <line class="edge" x1="300" y1="0" x2="370" y2="0"/>
+      <line class="edge" x1="410" y1="0" x2="480" y2="0"/>
+      <line class="edge" x1="520" y1="0" x2="590" y2="0"/>
+    </g>
+
+    <text class="label" x="0" y="92">Qubits</text>
+    <g transform="translate(30 118)">
+      <circle class="down" cx="0" cy="0" r="17"/><text class="tiny" x="-5" y="5">0</text>
+      <circle class="up" cx="42" cy="0" r="17"/><text class="tiny" x="37" y="5">1</text>
+      <circle class="up" cx="110" cy="0" r="17"/><text class="tiny" x="105" y="5">2</text>
+      <circle class="down" cx="152" cy="0" r="17"/><text class="tiny" x="147" y="5">3</text>
+      <circle class="down" cx="220" cy="0" r="17"/><text class="tiny" x="215" y="5">4</text>
+      <circle class="up" cx="262" cy="0" r="17"/><text class="tiny" x="257" y="5">5</text>
+      <circle class="up" cx="330" cy="0" r="17"/><text class="tiny" x="325" y="5">6</text>
+      <circle class="down" cx="372" cy="0" r="17"/><text class="tiny" x="367" y="5">7</text>
+      <circle class="down" cx="440" cy="0" r="17"/><text class="tiny" x="435" y="5">8</text>
+      <circle class="up" cx="482" cy="0" r="17"/><text class="tiny" x="477" y="5">9</text>
+      <circle class="up" cx="550" cy="0" r="17"/><text class="tiny" x="541" y="5">10</text>
+      <circle class="down" cx="592" cy="0" r="17"/><text class="tiny" x="583" y="5">11</text>
+
+      <path class="hopShort" d="M42,32 C56,62 92,62 110,32"/>
+      <path class="hopLong" d="M0,48 C38,105 112,105 152,48"/>
+      <path class="hopShort" d="M152,32 C166,62 202,62 220,32"/>
+      <path class="hopLong" d="M110,48 C148,105 222,105 262,48"/>
+      <text class="tiny" x="10" y="125">solid = short hop, dashed = long JW hop before fSWAP rewrite</text>
+    </g>
+
+    <g transform="translate(760 -14)">
+      <text class="label" x="0" y="0">Mode order</text>
+      <text class="small" x="0" y="35">c0↓, c0↑, c1↑, c1↓, c2↓, c2↑, ...</text>
+      <text class="label" x="0" y="88">fSWAP layer</text>
+      <rect class="fswap" x="0" y="108" width="70" height="34" rx="4"/>
+      <text class="small" x="8" y="131">fSWAP</text>
+      <path class="arrow" d="M85,125 L145,125"/>
+      <text class="small" x="165" y="117">exchanges adjacent</text>
+      <text class="small" x="165" y="140">spin modes during Trotter step</text>
+    </g>
+  </g>
+
+  <rect class="panel" x="45" y="425" width="1110" height="280" rx="6"/>
+  <text class="title" x="75" y="465">2. Snake layout on heavy-hex hardware</text>
+  <text class="small" x="75" y="493">The 1D qubit chain is embedded as a path through the device graph while avoiding low-fidelity qubits.</text>
+
+  <g transform="translate(95 530)">
+    <path class="chain" d="M10,20 L90,20 L90,80 L170,80 L170,20 L250,20 L250,80 L330,80 L330,20 L410,20 L410,80 L490,80 L490,20 L570,20 L570,80 L650,80 L650,20 L730,20"/>
+    <g>
+      <line class="edge" x1="10" y1="20" x2="90" y2="20"/><line class="edge" x1="90" y1="20" x2="90" y2="80"/>
+      <line class="edge" x1="90" y1="80" x2="170" y2="80"/><line class="edge" x1="170" y1="80" x2="170" y2="20"/>
+      <line class="edge" x1="170" y1="20" x2="250" y2="20"/><line class="edge" x1="250" y1="20" x2="250" y2="80"/>
+      <line class="edge" x1="250" y1="80" x2="330" y2="80"/><line class="edge" x1="330" y1="80" x2="330" y2="20"/>
+      <line class="edge" x1="330" y1="20" x2="410" y2="20"/><line class="edge" x1="410" y1="20" x2="410" y2="80"/>
+      <line class="edge" x1="410" y1="80" x2="490" y2="80"/><line class="edge" x1="490" y1="80" x2="490" y2="20"/>
+      <line class="edge" x1="490" y1="20" x2="570" y2="20"/><line class="edge" x1="570" y1="20" x2="570" y2="80"/>
+      <line class="edge" x1="570" y1="80" x2="650" y2="80"/><line class="edge" x1="650" y1="80" x2="650" y2="20"/>
+      <line class="edge" x1="650" y1="20" x2="730" y2="20"/>
+    </g>
+    <g>
+      <circle class="down" cx="10" cy="20" r="15"/><circle class="up" cx="50" cy="20" r="15"/><circle class="down" cx="90" cy="20" r="15"/>
+      <circle class="unused" cx="90" cy="50" r="12"/><circle class="up" cx="90" cy="80" r="15"/>
+      <circle class="down" cx="130" cy="80" r="15"/><circle class="up" cx="170" cy="80" r="15"/><circle class="unused" cx="170" cy="50" r="12"/><circle class="down" cx="170" cy="20" r="15"/>
+      <circle class="up" cx="210" cy="20" r="15"/><circle class="bad" cx="250" cy="20" r="15"/><circle class="unused" cx="250" cy="50" r="12"/><circle class="down" cx="250" cy="80" r="15"/>
+      <circle class="up" cx="290" cy="80" r="15"/><circle class="down" cx="330" cy="80" r="15"/><circle class="unused" cx="330" cy="50" r="12"/><circle class="up" cx="330" cy="20" r="15"/>
+      <circle class="down" cx="370" cy="20" r="15"/><circle class="up" cx="410" cy="20" r="15"/><circle class="unused" cx="410" cy="50" r="12"/><circle class="down" cx="410" cy="80" r="15"/>
+      <circle class="bad" cx="450" cy="80" r="15"/><circle class="up" cx="490" cy="80" r="15"/><circle class="unused" cx="490" cy="50" r="12"/><circle class="down" cx="490" cy="20" r="15"/>
+      <circle class="up" cx="530" cy="20" r="15"/><circle class="down" cx="570" cy="20" r="15"/><circle class="unused" cx="570" cy="50" r="12"/><circle class="up" cx="570" cy="80" r="15"/>
+      <circle class="down" cx="610" cy="80" r="15"/><circle class="up" cx="650" cy="80" r="15"/><circle class="unused" cx="650" cy="50" r="12"/><circle class="down" cx="650" cy="20" r="15"/>
+      <circle class="up" cx="690" cy="20" r="15"/><circle class="down" cx="730" cy="20" r="15"/>
+    </g>
+    <g transform="translate(815 -8)">
+      <circle class="up" cx="0" cy="0" r="14"/><text class="small" x="25" y="6">spin-up encoded qubit</text>
+      <circle class="down" cx="0" cy="38" r="14"/><text class="small" x="25" y="44">spin-down encoded qubit</text>
+      <circle class="bad" cx="0" cy="76" r="14"/><text class="small" x="25" y="82">avoided low-fidelity qubit</text>
+      <circle class="unused" cx="0" cy="114" r="12"/><text class="small" x="25" y="120">unused device qubit</text>
+      <line class="chain" x1="-12" y1="152" x2="35" y2="152"/><text class="small" x="55" y="158">selected snake path</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,2 @@
+sites,qubits,steps,total_time,shots,twirls,native_two_qubit_depth,native_two_qubit_gates,paper_qpu_time_main_seconds,paper_qpu_time_with_rem_decay_seconds,mitigation_stack,calibration_circuit_count,echo_circuit_count,total_shots_main,total_shots_readout_calibration,notes
+60,120,30,6.0,4096,0,152,9057,166,265,"readout_correction, decay_recovery",2,16,4096,8192,"Native resource formulas follow arXiv:2605.04025 supplement: D2Q=5*nstep+2 and N2Q=(5L-2)*nstep+2(L-1)-1. QPU times are paper-reported only for nstep in {30,60,90}."

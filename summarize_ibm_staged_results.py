@@ -38,6 +38,7 @@ from advantage_scale_fermi_hubbard_model import (
     semantic_mapping_manifest,
 )
 from ibm_staged_fermi_hubbard_runner import build_runtime_service, stage_echo_steps
+from frontier_soft_sector_decoder import soft_sector_reweight_counts
 
 
 def repo_relative_path(path: Path | str | None, base: Path | None = None) -> str | None:
@@ -1743,6 +1744,7 @@ def write_summary(
             row
             for row in scored_observable_route_rows
             if not (symmetry_diagnostic_only and "symmetry" in str(row.get("profile", "")))
+            and not str(row.get("profile", "")).startswith("frontier_soft_sector")
         ),
         best_observable_route,
     )
@@ -1795,6 +1797,15 @@ def write_summary(
             warnings.append(
                 f"Symmetry postselection discards {symmetry_discard_rate:.3f} of nominal shots; treat sector-filtered observables as diagnostic."
             )
+    frontier_profiles = [
+        name
+        for name, profile in observable_profiles.items()
+        if profile is not None and name.startswith("frontier_soft_sector")
+    ]
+    if frontier_profiles:
+        warnings.append(
+            "Frontier soft-sector profiles are opt-in diagnostics; they are excluded from headline and recommended-route selection by default."
+        )
     damping_values = [
         float(row["decay_damping_factor"])
         for row in local_observable_rows_data
@@ -1959,6 +1970,9 @@ def write_summary(
         headline_profile,
     ]:
         if name not in table_profiles and charge_profiles.get(name) is not None:
+            table_profiles.append(name)
+    for name in charge_profiles:
+        if name.startswith("frontier_soft_sector") and name not in table_profiles and charge_profiles.get(name) is not None:
             table_profiles.append(name)
     if table_profiles:
         header = "| site | " + " | ".join(table_profiles) + " |"
@@ -2158,6 +2172,25 @@ def parse_args() -> argparse.Namespace:
             "where exact statevector references are unavailable."
         ),
     )
+    parser.add_argument(
+        "--frontier-soft-sector",
+        action="store_true",
+        help=(
+            "Opt-in diagnostic route: soft particle-sector reweighting of the main counts. "
+            "This does not run by default and is not selected as the headline profile."
+        ),
+    )
+    parser.add_argument(
+        "--frontier-sector-lambda",
+        type=float,
+        default=0.05,
+        help="Soft-sector penalty strength used with --frontier-soft-sector.",
+    )
+    parser.add_argument(
+        "--frontier-linear-sector-penalty",
+        action="store_true",
+        help="Use |dN_up|+|dN_down| instead of squared sector penalty for the opt-in soft-sector route.",
+    )
     return parser.parse_args()
 
 
@@ -2241,6 +2274,28 @@ def main() -> None:
         charge_profiles["symmetry_raw"] = sym_profiles["raw"]
         charge_profiles["symmetry_readout_corrected"] = sym_profiles["readout_corrected"]
 
+    frontier_soft_counts = None
+    if args.frontier_soft_sector:
+        frontier_soft_counts, frontier_soft_meta = soft_sector_reweight_counts(
+            counts,
+            cfg=cfg,
+            cbit_to_mode=cbit_to_mode,
+            lambda_sector=args.frontier_sector_lambda,
+            linear_penalty=args.frontier_linear_sector_penalty,
+        )
+        symmetry_postselection["frontier_soft_sector"] = frontier_soft_meta
+        _frontier_soft_rows, frontier_soft_profiles = charge_profiles_from_counts(
+            counts=frontier_soft_counts,
+            echo_counts_data=None,
+            cfg=cfg,
+            mapping=mapping,
+            cbit_to_mode=cbit_to_mode,
+            p01=p01,
+            p10=p10,
+        )
+        charge_profiles["frontier_soft_sector_raw"] = frontier_soft_profiles["raw"]
+        charge_profiles["frontier_soft_sector_readout_corrected"] = frontier_soft_profiles["readout_corrected"]
+
     zne_readout_by_factor: dict[int, list[float] | None] = {}
     zne_symmetry_readout_by_factor: dict[int, list[float] | None] = {}
     for factor, factor_counts in counts_by_factor.items():
@@ -2306,6 +2361,24 @@ def main() -> None:
             if p01 is None or p10 is None
             else observable_profile_from_counts(sym_counts, cfg, cbit_to_mode, p01, p10, readout_corrected=True)
         )
+    if frontier_soft_counts is not None:
+        observable_profiles["frontier_soft_sector_raw"] = observable_profile_from_counts(
+            frontier_soft_counts,
+            cfg,
+            cbit_to_mode,
+        )
+        observable_profiles["frontier_soft_sector_readout_corrected"] = (
+            None
+            if p01 is None or p10 is None
+            else observable_profile_from_counts(
+                frontier_soft_counts,
+                cfg,
+                cbit_to_mode,
+                p01,
+                p10,
+                readout_corrected=True,
+            )
+        )
 
     zne_observable_by_factor: dict[int, dict[str, Any] | None] = {}
     zne_symmetry_observable_by_factor: dict[int, dict[str, Any] | None] = {}
@@ -2351,6 +2424,9 @@ def main() -> None:
     symmetry_postselection["headline_candidate"] = allow_symmetry_headline
     if not allow_symmetry_headline:
         for name in ("symmetry_raw", "symmetry_readout_corrected", "zne_symmetry_readout_corrected"):
+            headline_candidates[name] = None
+    for name in list(headline_candidates):
+        if name.startswith("frontier_soft_sector"):
             headline_candidates[name] = None
     headline_profile, _headline_charge, charge_profile_rmses = choose_headline_profile(
         headline_candidates,

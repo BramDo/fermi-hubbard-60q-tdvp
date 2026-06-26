@@ -1,0 +1,34 @@
+{
+  "sites": 30,
+  "steps": 8,
+  "dt": 0.2,
+  "hopping": 1.0,
+  "interaction_u": -2.0,
+  "chemical_potential": 0.0,
+  "shots": 4096,
+  "twirls": 1,
+  "vacancy_site": null,
+  "measured": true,
+  "circuit_family": "native-fswap-cz",
+  "mitigation": {
+    "layout_selection": false,
+    "dynamical_decoupling": false,
+    "dd_sequence": "XY4",
+    "dd_scheduling_method": "alap",
+    "pauli_twirling": false,
+    "twirl_randomizations": 10,
+    "twirl_strategy": "active-accum",
+    "zne_mitigation": false,
+    "zne_noise_factors": [
+      1,
+      3
+    ],
+    "zne_extrapolator": "linear",
+    "zne_fold_scope": "global",
+    "readout_correction": true,
+    "readout_calibration_shots_per_state": 4096,
+    "decay_recovery": true,
+    "decay_confidence": 0.5,
+    "symmetry_postselection": false
+  }
+}

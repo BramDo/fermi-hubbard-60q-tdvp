@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "circuit_metadata": {
+        "circuit_family": "native-fswap-cz",
+        "echo_convention": null,
+        "echo_steps": null,
+        "logical_forward_steps": 4,
+        "resource_skeleton": false,
+        "role": "main",
+        "zne_extrapolator": "linear",
+        "zne_fold_scope": "global",
+        "zne_noise_factor": 1
+      },
+      "exported_summary": {
+        "clbits": 120,
+        "depth": 81,
+        "operation_counts": {
+          "barrier": 17,
+          "cx": 2384,
+          "measure": 120,
+          "u1": 944,
+          "u2": 1424,
+          "u3": 1664
+        },
+        "qubits": 120,
+        "size": 6536,
+        "two_qubit_count": 2384,
+        "two_qubit_depth": 40
+      },
+      "group": "main",
+      "index": 0,
+      "logical_summary": {
+        "clbits": 120,
+        "depth": 26,
+        "operation_counts": {
+          "barrier": 17,
+          "cz": 240,
+          "measure": 120,
+          "rz": 480,
+          "rzz": 240,
+          "swap": 240,
+          "x": 60,
+          "xx_plus_yy": 472
+        },
+        "qubits": 120,
+        "size": 1852,
+        "two_qubit_count": 1192,
+        "two_qubit_depth": 20
+      },
+      "path": "qasm/main_00_main.qasm",
+      "qasm": {
+        "basis": "qelib",
+        "contains_custom_xx_plus_yy": false,
+        "contains_rzz": false,
+        "contains_swap": false,
+        "optimization_level": 1,
+        "parse_check": true,
+        "parse_ok": true,
+        "parsed_summary": {
+          "clbits": 120,
+          "depth": 81,
+          "operation_counts": {
+            "barrier": 17,
+            "cx": 2384,
+            "measure": 120,
+            "u1": 944,
+            "u2": 1424,
+            "u3": 1664
+          },
+          "qubits": 120,
+          "size": 6536,
+          "two_qubit_count": 2384,
+          "two_qubit_depth": 40
+        },
+        "qasm_characters": 127071
+      },
+      "role": "main",
+      "shots": 4096
+    }
+  ]
+}

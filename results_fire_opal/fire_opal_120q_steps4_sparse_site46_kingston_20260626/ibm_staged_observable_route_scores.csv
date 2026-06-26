@@ -1,0 +1,3 @@
+profile,observable_score_vs_noiseless,occupation_rmse,charge_rmse,spin_rmse,double_occupancy_rmse,nn_charge_corr_rmse,nn_spin_corr_rmse,total_charge,total_charge_error,total_spin,total_spin_error,mean_double_occupancy,mean_double_occupancy_error,vacancy_charge,staggered_charge,staggered_spin,mean_nn_charge_correlation,mean_nn_spin_correlation
+raw,,,,,,,,59.5869140625,,1.12255859375,,0.20509440104166668,,,0.00048828125,-0.09574381510416667,0.9555415783898306,-0.1293614274364407
+symmetry_raw,,,,,,,,60.0,,-4.996003610813204e-16,,0.20636856368563683,,,0.0002710027100270999,-0.0989159891598916,0.9666528868678517,-0.14565247347388727

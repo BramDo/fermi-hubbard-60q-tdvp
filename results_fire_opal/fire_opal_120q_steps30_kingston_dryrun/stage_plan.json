@@ -1,0 +1,2135 @@
+{
+  "config": {
+    "sites": 60,
+    "steps": 30,
+    "dt": 0.2,
+    "hopping": 1.0,
+    "interaction_u": -2.0,
+    "chemical_potential": 0.0,
+    "shots": 4096,
+    "twirls": 1,
+    "vacancy_site": null,
+    "measured": true,
+    "circuit_family": "native-fswap-cz",
+    "mitigation": {
+      "layout_selection": false,
+      "dynamical_decoupling": false,
+      "dd_sequence": "XY4",
+      "dd_scheduling_method": "alap",
+      "pauli_twirling": false,
+      "twirl_randomizations": 10,
+      "twirl_strategy": "active-accum",
+      "zne_mitigation": false,
+      "zne_noise_factors": [
+        1,
+        3
+      ],
+      "zne_extrapolator": "linear",
+      "zne_fold_scope": "global",
+      "readout_correction": true,
+      "readout_calibration_shots_per_state": 4096,
+      "decay_recovery": true,
+      "decay_confidence": 0.5,
+      "symmetry_postselection": false
+    }
+  },
+  "paper_native_resources": {
+    "sites": 60,
+    "qubits": 120,
+    "steps": 30,
+    "total_time": 6.0,
+    "shots": 4096,
+    "twirls": 0,
+    "native_two_qubit_depth": 152,
+    "native_two_qubit_gates": 9057,
+    "paper_qpu_time_main_seconds": 166,
+    "paper_qpu_time_with_rem_decay_seconds": 265,
+    "mitigation_stack": "readout_correction, decay_recovery",
+    "calibration_circuit_count": 2,
+    "echo_circuit_count": 16,
+    "total_shots_main": 4096,
+    "total_shots_readout_calibration": 8192,
+    "notes": "Native resource formulas follow arXiv:2605.04025 supplement: D2Q=5*nstep+2 and N2Q=(5L-2)*nstep+2(L-1)-1. QPU times are paper-reported only for nstep in {30,60,90}.",
+    "stage_echo_policy": "final",
+    "stage_echo_steps": [
+      30
+    ],
+    "stage_echo_circuit_count": 1
+  },
+  "runtime_sampler_options": {},
+  "echo_policy": "final",
+  "echo_steps": [
+    30
+  ],
+  "echo_convention": "U_dagger(k) U(k), where k is the listed echo step; barrier prevents boundary cancellation",
+  "semantic_mapping": {
+    "mode_order_initial": [
+      {
+        "logical_qubit": 0,
+        "site": 0,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 1,
+        "site": 0,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 2,
+        "site": 1,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 3,
+        "site": 1,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 4,
+        "site": 2,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 5,
+        "site": 2,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 6,
+        "site": 3,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 7,
+        "site": 3,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 8,
+        "site": 4,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 9,
+        "site": 4,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 10,
+        "site": 5,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 11,
+        "site": 5,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 12,
+        "site": 6,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 13,
+        "site": 6,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 14,
+        "site": 7,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 15,
+        "site": 7,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 16,
+        "site": 8,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 17,
+        "site": 8,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 18,
+        "site": 9,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 19,
+        "site": 9,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 20,
+        "site": 10,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 21,
+        "site": 10,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 22,
+        "site": 11,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 23,
+        "site": 11,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 24,
+        "site": 12,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 25,
+        "site": 12,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 26,
+        "site": 13,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 27,
+        "site": 13,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 28,
+        "site": 14,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 29,
+        "site": 14,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 30,
+        "site": 15,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 31,
+        "site": 15,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 32,
+        "site": 16,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 33,
+        "site": 16,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 34,
+        "site": 17,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 35,
+        "site": 17,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 36,
+        "site": 18,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 37,
+        "site": 18,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 38,
+        "site": 19,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 39,
+        "site": 19,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 40,
+        "site": 20,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 41,
+        "site": 20,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 42,
+        "site": 21,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 43,
+        "site": 21,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 44,
+        "site": 22,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 45,
+        "site": 22,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 46,
+        "site": 23,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 47,
+        "site": 23,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 48,
+        "site": 24,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 49,
+        "site": 24,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 50,
+        "site": 25,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 51,
+        "site": 25,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 52,
+        "site": 26,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 53,
+        "site": 26,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 54,
+        "site": 27,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 55,
+        "site": 27,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 56,
+        "site": 28,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 57,
+        "site": 28,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 58,
+        "site": 29,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 59,
+        "site": 29,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 60,
+        "site": 30,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 61,
+        "site": 30,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 62,
+        "site": 31,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 63,
+        "site": 31,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 64,
+        "site": 32,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 65,
+        "site": 32,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 66,
+        "site": 33,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 67,
+        "site": 33,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 68,
+        "site": 34,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 69,
+        "site": 34,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 70,
+        "site": 35,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 71,
+        "site": 35,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 72,
+        "site": 36,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 73,
+        "site": 36,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 74,
+        "site": 37,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 75,
+        "site": 37,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 76,
+        "site": 38,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 77,
+        "site": 38,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 78,
+        "site": 39,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 79,
+        "site": 39,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 80,
+        "site": 40,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 81,
+        "site": 40,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 82,
+        "site": 41,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 83,
+        "site": 41,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 84,
+        "site": 42,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 85,
+        "site": 42,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 86,
+        "site": 43,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 87,
+        "site": 43,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 88,
+        "site": 44,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 89,
+        "site": 44,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 90,
+        "site": 45,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 91,
+        "site": 45,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 92,
+        "site": 46,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 93,
+        "site": 46,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 94,
+        "site": 47,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 95,
+        "site": 47,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 96,
+        "site": 48,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 97,
+        "site": 48,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 98,
+        "site": 49,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 99,
+        "site": 49,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 100,
+        "site": 50,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 101,
+        "site": 50,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 102,
+        "site": 51,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 103,
+        "site": 51,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 104,
+        "site": 52,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 105,
+        "site": 52,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 106,
+        "site": 53,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 107,
+        "site": 53,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 108,
+        "site": 54,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 109,
+        "site": 54,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 110,
+        "site": 55,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 111,
+        "site": 55,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 112,
+        "site": 56,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 113,
+        "site": 56,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 114,
+        "site": 57,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 115,
+        "site": 57,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 116,
+        "site": 58,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 117,
+        "site": 58,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 118,
+        "site": 59,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 119,
+        "site": 59,
+        "spin": "down"
+      }
+    ],
+    "mode_order_final": [
+      {
+        "logical_qubit": 0,
+        "site": 0,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 1,
+        "site": 0,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 2,
+        "site": 1,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 3,
+        "site": 1,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 4,
+        "site": 2,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 5,
+        "site": 2,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 6,
+        "site": 3,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 7,
+        "site": 3,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 8,
+        "site": 4,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 9,
+        "site": 4,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 10,
+        "site": 5,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 11,
+        "site": 5,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 12,
+        "site": 6,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 13,
+        "site": 6,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 14,
+        "site": 7,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 15,
+        "site": 7,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 16,
+        "site": 8,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 17,
+        "site": 8,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 18,
+        "site": 9,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 19,
+        "site": 9,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 20,
+        "site": 10,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 21,
+        "site": 10,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 22,
+        "site": 11,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 23,
+        "site": 11,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 24,
+        "site": 12,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 25,
+        "site": 12,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 26,
+        "site": 13,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 27,
+        "site": 13,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 28,
+        "site": 14,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 29,
+        "site": 14,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 30,
+        "site": 15,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 31,
+        "site": 15,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 32,
+        "site": 16,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 33,
+        "site": 16,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 34,
+        "site": 17,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 35,
+        "site": 17,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 36,
+        "site": 18,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 37,
+        "site": 18,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 38,
+        "site": 19,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 39,
+        "site": 19,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 40,
+        "site": 20,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 41,
+        "site": 20,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 42,
+        "site": 21,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 43,
+        "site": 21,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 44,
+        "site": 22,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 45,
+        "site": 22,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 46,
+        "site": 23,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 47,
+        "site": 23,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 48,
+        "site": 24,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 49,
+        "site": 24,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 50,
+        "site": 25,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 51,
+        "site": 25,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 52,
+        "site": 26,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 53,
+        "site": 26,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 54,
+        "site": 27,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 55,
+        "site": 27,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 56,
+        "site": 28,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 57,
+        "site": 28,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 58,
+        "site": 29,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 59,
+        "site": 29,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 60,
+        "site": 30,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 61,
+        "site": 30,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 62,
+        "site": 31,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 63,
+        "site": 31,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 64,
+        "site": 32,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 65,
+        "site": 32,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 66,
+        "site": 33,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 67,
+        "site": 33,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 68,
+        "site": 34,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 69,
+        "site": 34,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 70,
+        "site": 35,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 71,
+        "site": 35,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 72,
+        "site": 36,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 73,
+        "site": 36,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 74,
+        "site": 37,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 75,
+        "site": 37,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 76,
+        "site": 38,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 77,
+        "site": 38,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 78,
+        "site": 39,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 79,
+        "site": 39,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 80,
+        "site": 40,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 81,
+        "site": 40,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 82,
+        "site": 41,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 83,
+        "site": 41,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 84,
+        "site": 42,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 85,
+        "site": 42,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 86,
+        "site": 43,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 87,
+        "site": 43,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 88,
+        "site": 44,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 89,
+        "site": 44,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 90,
+        "site": 45,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 91,
+        "site": 45,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 92,
+        "site": 46,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 93,
+        "site": 46,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 94,
+        "site": 47,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 95,
+        "site": 47,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 96,
+        "site": 48,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 97,
+        "site": 48,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 98,
+        "site": 49,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 99,
+        "site": 49,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 100,
+        "site": 50,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 101,
+        "site": 50,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 102,
+        "site": 51,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 103,
+        "site": 51,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 104,
+        "site": 52,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 105,
+        "site": 52,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 106,
+        "site": 53,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 107,
+        "site": 53,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 108,
+        "site": 54,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 109,
+        "site": 54,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 110,
+        "site": 55,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 111,
+        "site": 55,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 112,
+        "site": 56,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 113,
+        "site": 56,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 114,
+        "site": 57,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 115,
+        "site": 57,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 116,
+        "site": 58,
+        "spin": "down"
+      },
+      {
+        "logical_qubit": 117,
+        "site": 58,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 118,
+        "site": 59,
+        "spin": "up"
+      },
+      {
+        "logical_qubit": 119,
+        "site": 59,
+        "spin": "down"
+      }
+    ],
+    "classical_bit_to_mode": {
+      "0": {
+        "logical_qubit": 0,
+        "site": 0,
+        "spin": "down"
+      },
+      "1": {
+        "logical_qubit": 1,
+        "site": 0,
+        "spin": "up"
+      },
+      "2": {
+        "logical_qubit": 2,
+        "site": 1,
+        "spin": "up"
+      },
+      "3": {
+        "logical_qubit": 3,
+        "site": 1,
+        "spin": "down"
+      },
+      "4": {
+        "logical_qubit": 4,
+        "site": 2,
+        "spin": "down"
+      },
+      "5": {
+        "logical_qubit": 5,
+        "site": 2,
+        "spin": "up"
+      },
+      "6": {
+        "logical_qubit": 6,
+        "site": 3,
+        "spin": "up"
+      },
+      "7": {
+        "logical_qubit": 7,
+        "site": 3,
+        "spin": "down"
+      },
+      "8": {
+        "logical_qubit": 8,
+        "site": 4,
+        "spin": "down"
+      },
+      "9": {
+        "logical_qubit": 9,
+        "site": 4,
+        "spin": "up"
+      },
+      "10": {
+        "logical_qubit": 10,
+        "site": 5,
+        "spin": "up"
+      },
+      "11": {
+        "logical_qubit": 11,
+        "site": 5,
+        "spin": "down"
+      },
+      "12": {
+        "logical_qubit": 12,
+        "site": 6,
+        "spin": "down"
+      },
+      "13": {
+        "logical_qubit": 13,
+        "site": 6,
+        "spin": "up"
+      },
+      "14": {
+        "logical_qubit": 14,
+        "site": 7,
+        "spin": "up"
+      },
+      "15": {
+        "logical_qubit": 15,
+        "site": 7,
+        "spin": "down"
+      },
+      "16": {
+        "logical_qubit": 16,
+        "site": 8,
+        "spin": "down"
+      },
+      "17": {
+        "logical_qubit": 17,
+        "site": 8,
+        "spin": "up"
+      },
+      "18": {
+        "logical_qubit": 18,
+        "site": 9,
+        "spin": "up"
+      },
+      "19": {
+        "logical_qubit": 19,
+        "site": 9,
+        "spin": "down"
+      },
+      "20": {
+        "logical_qubit": 20,
+        "site": 10,
+        "spin": "down"
+      },
+      "21": {
+        "logical_qubit": 21,
+        "site": 10,
+        "spin": "up"
+      },
+      "22": {
+        "logical_qubit": 22,
+        "site": 11,
+        "spin": "up"
+      },
+      "23": {
+        "logical_qubit": 23,
+        "site": 11,
+        "spin": "down"
+      },
+      "24": {
+        "logical_qubit": 24,
+        "site": 12,
+        "spin": "down"
+      },
+      "25": {
+        "logical_qubit": 25,
+        "site": 12,
+        "spin": "up"
+      },
+      "26": {
+        "logical_qubit": 26,
+        "site": 13,
+        "spin": "up"
+      },
+      "27": {
+        "logical_qubit": 27,
+        "site": 13,
+        "spin": "down"
+      },
+      "28": {
+        "logical_qubit": 28,
+        "site": 14,
+        "spin": "down"
+      },
+      "29": {
+        "logical_qubit": 29,
+        "site": 14,
+        "spin": "up"
+      },
+      "30": {
+        "logical_qubit": 30,
+        "site": 15,
+        "spin": "up"
+      },
+      "31": {
+        "logical_qubit": 31,
+        "site": 15,
+        "spin": "down"
+      },
+      "32": {
+        "logical_qubit": 32,
+        "site": 16,
+        "spin": "down"
+      },
+      "33": {
+        "logical_qubit": 33,
+        "site": 16,
+        "spin": "up"
+      },
+      "34": {
+        "logical_qubit": 34,
+        "site": 17,
+        "spin": "up"
+      },
+      "35": {
+        "logical_qubit": 35,
+        "site": 17,
+        "spin": "down"
+      },
+      "36": {
+        "logical_qubit": 36,
+        "site": 18,
+        "spin": "down"
+      },
+      "37": {
+        "logical_qubit": 37,
+        "site": 18,
+        "spin": "up"
+      },
+      "38": {
+        "logical_qubit": 38,
+        "site": 19,
+        "spin": "up"
+      },
+      "39": {
+        "logical_qubit": 39,
+        "site": 19,
+        "spin": "down"
+      },
+      "40": {
+        "logical_qubit": 40,
+        "site": 20,
+        "spin": "down"
+      },
+      "41": {
+        "logical_qubit": 41,
+        "site": 20,
+        "spin": "up"
+      },
+      "42": {
+        "logical_qubit": 42,
+        "site": 21,
+        "spin": "up"
+      },
+      "43": {
+        "logical_qubit": 43,
+        "site": 21,
+        "spin": "down"
+      },
+      "44": {
+        "logical_qubit": 44,
+        "site": 22,
+        "spin": "down"
+      },
+      "45": {
+        "logical_qubit": 45,
+        "site": 22,
+        "spin": "up"
+      },
+      "46": {
+        "logical_qubit": 46,
+        "site": 23,
+        "spin": "up"
+      },
+      "47": {
+        "logical_qubit": 47,
+        "site": 23,
+        "spin": "down"
+      },
+      "48": {
+        "logical_qubit": 48,
+        "site": 24,
+        "spin": "down"
+      },
+      "49": {
+        "logical_qubit": 49,
+        "site": 24,
+        "spin": "up"
+      },
+      "50": {
+        "logical_qubit": 50,
+        "site": 25,
+        "spin": "up"
+      },
+      "51": {
+        "logical_qubit": 51,
+        "site": 25,
+        "spin": "down"
+      },
+      "52": {
+        "logical_qubit": 52,
+        "site": 26,
+        "spin": "down"
+      },
+      "53": {
+        "logical_qubit": 53,
+        "site": 26,
+        "spin": "up"
+      },
+      "54": {
+        "logical_qubit": 54,
+        "site": 27,
+        "spin": "up"
+      },
+      "55": {
+        "logical_qubit": 55,
+        "site": 27,
+        "spin": "down"
+      },
+      "56": {
+        "logical_qubit": 56,
+        "site": 28,
+        "spin": "down"
+      },
+      "57": {
+        "logical_qubit": 57,
+        "site": 28,
+        "spin": "up"
+      },
+      "58": {
+        "logical_qubit": 58,
+        "site": 29,
+        "spin": "up"
+      },
+      "59": {
+        "logical_qubit": 59,
+        "site": 29,
+        "spin": "down"
+      },
+      "60": {
+        "logical_qubit": 60,
+        "site": 30,
+        "spin": "down"
+      },
+      "61": {
+        "logical_qubit": 61,
+        "site": 30,
+        "spin": "up"
+      },
+      "62": {
+        "logical_qubit": 62,
+        "site": 31,
+        "spin": "up"
+      },
+      "63": {
+        "logical_qubit": 63,
+        "site": 31,
+        "spin": "down"
+      },
+      "64": {
+        "logical_qubit": 64,
+        "site": 32,
+        "spin": "down"
+      },
+      "65": {
+        "logical_qubit": 65,
+        "site": 32,
+        "spin": "up"
+      },
+      "66": {
+        "logical_qubit": 66,
+        "site": 33,
+        "spin": "up"
+      },
+      "67": {
+        "logical_qubit": 67,
+        "site": 33,
+        "spin": "down"
+      },
+      "68": {
+        "logical_qubit": 68,
+        "site": 34,
+        "spin": "down"
+      },
+      "69": {
+        "logical_qubit": 69,
+        "site": 34,
+        "spin": "up"
+      },
+      "70": {
+        "logical_qubit": 70,
+        "site": 35,
+        "spin": "up"
+      },
+      "71": {
+        "logical_qubit": 71,
+        "site": 35,
+        "spin": "down"
+      },
+      "72": {
+        "logical_qubit": 72,
+        "site": 36,
+        "spin": "down"
+      },
+      "73": {
+        "logical_qubit": 73,
+        "site": 36,
+        "spin": "up"
+      },
+      "74": {
+        "logical_qubit": 74,
+        "site": 37,
+        "spin": "up"
+      },
+      "75": {
+        "logical_qubit": 75,
+        "site": 37,
+        "spin": "down"
+      },
+      "76": {
+        "logical_qubit": 76,
+        "site": 38,
+        "spin": "down"
+      },
+      "77": {
+        "logical_qubit": 77,
+        "site": 38,
+        "spin": "up"
+      },
+      "78": {
+        "logical_qubit": 78,
+        "site": 39,
+        "spin": "up"
+      },
+      "79": {
+        "logical_qubit": 79,
+        "site": 39,
+        "spin": "down"
+      },
+      "80": {
+        "logical_qubit": 80,
+        "site": 40,
+        "spin": "down"
+      },
+      "81": {
+        "logical_qubit": 81,
+        "site": 40,
+        "spin": "up"
+      },
+      "82": {
+        "logical_qubit": 82,
+        "site": 41,
+        "spin": "up"
+      },
+      "83": {
+        "logical_qubit": 83,
+        "site": 41,
+        "spin": "down"
+      },
+      "84": {
+        "logical_qubit": 84,
+        "site": 42,
+        "spin": "down"
+      },
+      "85": {
+        "logical_qubit": 85,
+        "site": 42,
+        "spin": "up"
+      },
+      "86": {
+        "logical_qubit": 86,
+        "site": 43,
+        "spin": "up"
+      },
+      "87": {
+        "logical_qubit": 87,
+        "site": 43,
+        "spin": "down"
+      },
+      "88": {
+        "logical_qubit": 88,
+        "site": 44,
+        "spin": "down"
+      },
+      "89": {
+        "logical_qubit": 89,
+        "site": 44,
+        "spin": "up"
+      },
+      "90": {
+        "logical_qubit": 90,
+        "site": 45,
+        "spin": "up"
+      },
+      "91": {
+        "logical_qubit": 91,
+        "site": 45,
+        "spin": "down"
+      },
+      "92": {
+        "logical_qubit": 92,
+        "site": 46,
+        "spin": "down"
+      },
+      "93": {
+        "logical_qubit": 93,
+        "site": 46,
+        "spin": "up"
+      },
+      "94": {
+        "logical_qubit": 94,
+        "site": 47,
+        "spin": "up"
+      },
+      "95": {
+        "logical_qubit": 95,
+        "site": 47,
+        "spin": "down"
+      },
+      "96": {
+        "logical_qubit": 96,
+        "site": 48,
+        "spin": "down"
+      },
+      "97": {
+        "logical_qubit": 97,
+        "site": 48,
+        "spin": "up"
+      },
+      "98": {
+        "logical_qubit": 98,
+        "site": 49,
+        "spin": "up"
+      },
+      "99": {
+        "logical_qubit": 99,
+        "site": 49,
+        "spin": "down"
+      },
+      "100": {
+        "logical_qubit": 100,
+        "site": 50,
+        "spin": "down"
+      },
+      "101": {
+        "logical_qubit": 101,
+        "site": 50,
+        "spin": "up"
+      },
+      "102": {
+        "logical_qubit": 102,
+        "site": 51,
+        "spin": "up"
+      },
+      "103": {
+        "logical_qubit": 103,
+        "site": 51,
+        "spin": "down"
+      },
+      "104": {
+        "logical_qubit": 104,
+        "site": 52,
+        "spin": "down"
+      },
+      "105": {
+        "logical_qubit": 105,
+        "site": 52,
+        "spin": "up"
+      },
+      "106": {
+        "logical_qubit": 106,
+        "site": 53,
+        "spin": "up"
+      },
+      "107": {
+        "logical_qubit": 107,
+        "site": 53,
+        "spin": "down"
+      },
+      "108": {
+        "logical_qubit": 108,
+        "site": 54,
+        "spin": "down"
+      },
+      "109": {
+        "logical_qubit": 109,
+        "site": 54,
+        "spin": "up"
+      },
+      "110": {
+        "logical_qubit": 110,
+        "site": 55,
+        "spin": "up"
+      },
+      "111": {
+        "logical_qubit": 111,
+        "site": 55,
+        "spin": "down"
+      },
+      "112": {
+        "logical_qubit": 112,
+        "site": 56,
+        "spin": "down"
+      },
+      "113": {
+        "logical_qubit": 113,
+        "site": 56,
+        "spin": "up"
+      },
+      "114": {
+        "logical_qubit": 114,
+        "site": 57,
+        "spin": "up"
+      },
+      "115": {
+        "logical_qubit": 115,
+        "site": 57,
+        "spin": "down"
+      },
+      "116": {
+        "logical_qubit": 116,
+        "site": 58,
+        "spin": "down"
+      },
+      "117": {
+        "logical_qubit": 117,
+        "site": 58,
+        "spin": "up"
+      },
+      "118": {
+        "logical_qubit": 118,
+        "site": 59,
+        "spin": "up"
+      },
+      "119": {
+        "logical_qubit": 119,
+        "site": 59,
+        "spin": "down"
+      }
+    },
+    "measurement_mapping": "measure_all logical q[i] -> classical c[i]",
+    "qiskit_counts_key_order": "leftmost bit is c[n-1]; rightmost bit is c[0]",
+    "initial_logical_bits_q0_first": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "initial_qiskit_counts_key": "101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010",
+    "circuit_family": "native-fswap-cz",
+    "mode_order_warning": "The native-fswap-cz circuit family uses a fermionic onsite fSWAP network with explicit final mode-order bookkeeping. For even step counts the final order equals the initial order; for odd step counts onsite spin modes are swapped in each site pair."
+  },
+  "layout_selection": {
+    "enabled": false,
+    "status": "delegated_to_fire_opal",
+    "backend": "ibm_kingston"
+  },
+  "compile_selection": {
+    "enabled": false,
+    "status": "delegated_to_fire_opal",
+    "backend": "ibm_kingston",
+    "qasm_basis": "qelib"
+  },
+  "circuit_groups": {
+    "main": {
+      "circuit_count": 1,
+      "shots": 4096,
+      "circuit_metadata": [
+        {
+          "role": "main",
+          "circuit_family": "native-fswap-cz",
+          "resource_skeleton": false,
+          "logical_forward_steps": 30,
+          "echo_steps": null,
+          "echo_convention": null,
+          "zne_noise_factor": 1,
+          "zne_fold_scope": "global",
+          "zne_extrapolator": "linear"
+        }
+      ],
+      "summaries": [
+        {
+          "qubits": 120,
+          "clbits": 120,
+          "depth": 182,
+          "two_qubit_depth": 150,
+          "two_qubit_count": 8940,
+          "size": 12720,
+          "operation_counts": {
+            "rz": 3600,
+            "xx_plus_yy": 3540,
+            "rzz": 1800,
+            "cz": 1800,
+            "swap": 1800,
+            "barrier": 121,
+            "measure": 120,
+            "x": 60
+          }
+        }
+      ]
+    },
+    "readout": {
+      "circuit_count": 2,
+      "shots": 4096,
+      "circuit_metadata": [
+        {
+          "role": "readout_all0",
+          "calibration_state": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "role": "readout_all1",
+          "calibration_state": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "summaries": [
+        {
+          "qubits": 120,
+          "clbits": 120,
+          "depth": 1,
+          "two_qubit_depth": 0,
+          "two_qubit_count": 0,
+          "size": 120,
+          "operation_counts": {
+            "measure": 120,
+            "barrier": 1
+          }
+        },
+        {
+          "qubits": 120,
+          "clbits": 120,
+          "depth": 2,
+          "two_qubit_depth": 0,
+          "two_qubit_count": 0,
+          "size": 240,
+          "operation_counts": {
+            "x": 120,
+            "measure": 120,
+            "barrier": 1
+          }
+        }
+      ]
+    },
+    "echo": {
+      "circuit_count": 1,
+      "shots": 4096,
+      "circuit_metadata": [
+        {
+          "role": "echo",
+          "circuit_family": "native-fswap-cz",
+          "resource_skeleton": false,
+          "echo_steps": 30,
+          "logical_forward_steps": 30,
+          "logical_inverse_steps": 30,
+          "echo_convention": "U_dagger(k) U(k) with a barrier at the echo boundary",
+          "zne_noise_factor": 1,
+          "zne_fold_scope": "global",
+          "zne_extrapolator": "linear"
+        }
+      ],
+      "summaries": [
+        {
+          "qubits": 120,
+          "clbits": 120,
+          "depth": 362,
+          "two_qubit_depth": 300,
+          "two_qubit_count": 17880,
+          "size": 25260,
+          "operation_counts": {
+            "rz": 7200,
+            "xx_plus_yy": 7080,
+            "rzz": 3600,
+            "cz": 3600,
+            "swap": 3600,
+            "barrier": 242,
+            "measure": 120,
+            "x": 60
+          }
+        }
+      ],
+      "echo_steps": [
+        30
+      ]
+    }
+  },
+  "zne_noise_factors": [
+    1
+  ]
+}

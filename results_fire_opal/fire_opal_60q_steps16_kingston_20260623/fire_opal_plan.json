@@ -1,0 +1,65 @@
+{
+  "backend": "ibm_kingston",
+  "claim_boundary": "Fire Opal route is an opt-in hardware execution path; old IBM/DD/twirling artifacts are unchanged.",
+  "config": {
+    "chemical_potential": 0.0,
+    "circuit_family": "native-fswap-cz",
+    "dt": 0.2,
+    "hopping": 1.0,
+    "interaction_u": -2.0,
+    "measured": true,
+    "mitigation": {
+      "dd_scheduling_method": "alap",
+      "dd_sequence": "XY4",
+      "decay_confidence": 0.5,
+      "decay_recovery": true,
+      "dynamical_decoupling": false,
+      "layout_selection": false,
+      "pauli_twirling": false,
+      "readout_calibration_shots_per_state": 4096,
+      "readout_correction": true,
+      "symmetry_postselection": false,
+      "twirl_randomizations": 10,
+      "twirl_strategy": "active-accum",
+      "zne_extrapolator": "linear",
+      "zne_fold_scope": "global",
+      "zne_mitigation": false,
+      "zne_noise_factors": [
+        1,
+        3
+      ]
+    },
+    "shots": 4096,
+    "sites": 30,
+    "steps": 16,
+    "twirls": 1,
+    "vacancy_site": null
+  },
+  "credential_policy": "IBM credentials are read from env or ~/.qiskit/qiskit-ibm.json and are not written to artifacts.",
+  "groups": {
+    "echo": {
+      "circuit_count": 1,
+      "shots": 4096
+    },
+    "main": {
+      "circuit_count": 1,
+      "shots": 4096
+    },
+    "readout": {
+      "circuit_count": 2,
+      "shots": 4096
+    }
+  },
+  "qasm_basis": "qelib",
+  "qasm_manifest": "fire_opal_qasm_manifest.json",
+  "qasm_optimization_level": 1,
+  "qctrl_auth_policy": "Q-CTRL key is read from env or --qctrl-notebook in memory and is not written to artifacts.",
+  "qiskit_account": "default-ibm-cloud",
+  "route": "fire_opal_qasm",
+  "schema_version": 1,
+  "submit_requested": true,
+  "wait_requested": false,
+  "zne_noise_factors": [
+    1
+  ]
+}
