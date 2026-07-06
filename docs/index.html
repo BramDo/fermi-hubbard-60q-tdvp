@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fermi-Hubbard 60q TDVP</title>
+  <meta name="description" content="Run guide and route map for BramDo/fermi-hubbard-60q-tdvp.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">fermi-hubbard-60q-tdvp</a>
+      <div class="nav-links">
+        <a href="#quick-start">Quick start</a>
+        <a href="#routes">Run paths</a>
+        <a href="#outputs">Outputs</a>
+        <a href="#hardware">Hardware safety</a>
+        <a href="https://github.com/BramDo/fermi-hubbard-60q-tdvp">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">IBM hardware, TDVP, MPS, and 2D cuprate diagnostics</div>
+        <h1>Fermi-Hubbard simulation run guide</h1>
+        <p class="lead">
+          This site explains how to run the repository and which path to choose:
+          reproduce saved 1D analysis, recompute TDVP, build the separate 2D cuprate
+          target, compare observables, or prepare opt-in IBM and Fire Opal jobs.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#quick-start">Start running</a>
+          <a class="button secondary" href="https://github.com/BramDo/fermi-hubbard-60q-tdvp">Open repository</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="qubit_mapping_layout_schematic.svg" alt="Fermi-Hubbard qubit mapping and snake layout schematic">
+      </figure>
+    </section>
+
+    <section class="section" id="scope">
+      <h2>What this repository is</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3>1D hardware snapshot</h3>
+          <p>
+            A compact 60-qubit, 30-site, 8-step Fermi-Hubbard hardware/TDVP
+            snapshot using saved IBM data and local observable comparisons.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Classical references</h3>
+          <p>
+            Includes ITensorMPS TDVP references, staged-circuit MPS checks,
+            Gaussian/free-fermion baselines, exact small-system checks, and TDHF.
+          </p>
+        </article>
+        <article class="card">
+          <h3>2D cuprate route</h3>
+          <p>
+            A separate square-lattice 2D Hubbard route with 3x3 validation,
+            4x4 tensor/hardware diagnostics, and 6x6 IBM/Fire Opal diagnostics.
+          </p>
+        </article>
+      </div>
+      <div class="warning">
+        This repository does not claim practical quantum advantage, d-wave
+        superconductivity, or material evidence for cuprates. Hardware output is
+        diagnostic until compared against the local baselines and validation files.
+      </div>
+    </section>
+
+    <section class="section" id="quick-start">
+      <h2>Quick start</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>Clone and set up</h3>
+          <pre><code>git clone https://github.com/BramDo/fermi-hubbard-60q-tdvp.git
+cd fermi-hubbard-60q-tdvp
+
+# Python environment
+scripts/setup_python.sh
+
+# Julia environment, needed for TDVP-related work
+scripts/setup_julia.sh</code></pre>
+        </article>
+        <article class="card">
+          <h3>Safe first run</h3>
+          <p>
+            Start with saved data. This recomputes analysis from stored IBM counts
+            and does not submit new quantum jobs.
+          </p>
+          <pre><code>scripts/recompute_saved_analysis.sh</code></pre>
+        </article>
+      </div>
+      <div class="note">
+        On Windows, most 2D cuprate scripts are PowerShell wrappers that call WSL
+        and the Qiskit virtual environment at <code>/home/bram/.venvs/qiskit/bin/python</code>.
+      </div>
+    </section>
+
+    <section class="section" id="routes">
+      <h2>Run paths</h2>
+
+      <article class="route">
+        <header>
+          <h3>Path A: reproduce saved 1D analysis</h3>
+          <span class="tag">safe / local</span>
+        </header>
+        <p>
+          Use this to rebuild summaries and comparisons from saved hardware counts
+          in <code>data/hardware/...</code>. It does not contact IBM Runtime.
+        </p>
+        <pre><code>scripts/recompute_saved_analysis.sh</code></pre>
+      </article>
+
+      <article class="route">
+        <header>
+          <h3>Path B: recompute the 1D TDVP reference</h3>
+          <span class="tag">local / slower</span>
+        </header>
+        <p>
+          Recomputes the included chi64 TDVP reference. The original local CPU run
+          took about 15 minutes.
+        </p>
+        <pre><code>scripts/run_tdvp_chi64.sh</code></pre>
+      </article>
+
+      <article class="route">
+        <header>
+          <h3>Path C: build the 2D cuprate target</h3>
+          <span class="tag">safe / local</span>
+        </header>
+        <p>
+          Creates the separate 2D square-lattice Hubbard target, observable plan,
+          mode order, bonds, initial state, and reference-target files.
+        </p>
+        <pre><code># Linux / WSL
+scripts/run_cuprate_2d_pipeline.sh
+
+# Windows PowerShell wrapper
+.\scripts\run_cuprate_2d_pipeline_wsl.ps1</code></pre>
+      </article>
+
+      <article class="route">
+        <header>
+          <h3>Path D: run local 2D baselines</h3>
+          <span class="tag">safe / local</span>
+        </header>
+        <p>
+          Use these before interpreting hardware. They generate TDHF,
+          Gaussian/free-fermion, exact-sector, MPS, and comparison artifacts.
+        </p>
+        <pre><code>.\scripts\run_cuprate_2d_tdhf_wsl.ps1
+.\scripts\run_cuprate_2d_gaussian_wsl.ps1
+.\scripts\run_cuprate_2d_3x3_exact_sector_baselines_wsl.ps1
+.\scripts\run_cuprate_2d_4x4_mps_shallow_t_only_wsl.ps1
+.\scripts\compare_cuprate_2d_observables_wsl.ps1</code></pre>
+      </article>
+
+      <article class="route">
+        <header>
+          <h3>Path E: inspect circuits and layouts</h3>
+          <span class="tag">safe / planning</span>
+        </header>
+        <p>
+          Generate Qiskit circuit artifacts and scout hardware-aware layouts before
+          any IBM or Fire Opal submission.
+        </p>
+        <pre><code>.\scripts\run_cuprate_2d_qiskit_circuit_wsl.ps1
+.\scripts\run_cuprate_2d_3x3_layout_scout_wsl.ps1
+.\scripts\run_cuprate_2d_4x4_layout_scout_wsl.ps1
+.\scripts\run_cuprate_2d_6x6_layout_scout_wsl.ps1</code></pre>
+      </article>
+
+      <article class="route" id="hardware">
+        <header>
+          <h3>Path F: IBM and Fire Opal hardware routes</h3>
+          <span class="tag">opt-in / external services</span>
+        </header>
+        <p>
+          These routes can use IBM Quantum Runtime or Q-CTRL Fire Opal. Check
+          credentials, queue state, backend choice, and output directory before
+          submitting.
+        </p>
+        <pre><code># IBM retrieve-only examples
+.\scripts\retrieve_cuprate_2d_ibm_hardware_wsl.ps1
+.\scripts\retrieve_cuprate_2d_6x6_ibm_shallow_t_only_best_layout_wsl.ps1
+
+# Fire Opal dry-run examples
+.\scripts\run_cuprate_2d_6x6_fire_opal_shallow_t_only_abstract_v2_dryrun_wsl.ps1
+.\scripts\run_cuprate_2d_6x6_fire_opal_shallow_t_only_qelib_fallback_dryrun_wsl.ps1
+
+# Submit scripts are explicit opt-in
+.\scripts\submit_cuprate_2d_3x3_ibm_shallow_t_only_wsl.ps1
+.\scripts\submit_cuprate_2d_6x6_ibm_shallow_t_only_best_layout_wsl.ps1
+.\scripts\submit_cuprate_2d_6x6_fire_opal_shallow_t_only_qelib_fallback_ibm_fez_wsl.ps1</code></pre>
+        <div class="warning">
+          Do not run submit scripts accidentally. Prefer plan, dry-run, retrieve,
+          and compare scripts unless you intentionally want a new external job.
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="outputs">
+      <h2>Important directories</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Path</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>data/hardware/baseline_dd_twirling/</code></td>
+            <td>Saved 1D IBM 60q/8 DD + twirling run.</td>
+          </tr>
+          <tr>
+            <td><code>data/hardware/ablation_*/</code></td>
+            <td>Mitigation ablations for the 1D hardware pipeline.</td>
+          </tr>
+          <tr>
+            <td><code>data/reference/itensormps_tdvp_chi32/</code>, <code>chi64/</code></td>
+            <td>Hamiltonian TDVP reference outputs.</td>
+          </tr>
+          <tr>
+            <td><code>data/reference/quimb_mps_chi128/</code></td>
+            <td>Staged-circuit MPS reference for circuit-level checks.</td>
+          </tr>
+          <tr>
+            <td><code>results_cuprate_2d/</code></td>
+            <td>2D cuprate target, validation ladder, IBM/Fire Opal outputs, comparisons, plots, and CSVs.</td>
+          </tr>
+          <tr>
+            <td><code>docs/</code></td>
+            <td>Reports, route notes, paper drafts, WordPress/Medium builders, and this GitHub Pages site.</td>
+          </tr>
+          <tr>
+            <td><code>scripts/</code></td>
+            <td>Setup, local analysis, planning, retrieve, compare, dry-run, and submit entry points.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Documentation links</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>Core docs</h3>
+          <ul>
+            <li><a href="claim_boundaries.md">Claim boundaries</a></li>
+            <li><a href="fire_opal_route.md">Fire Opal route</a></li>
+            <li><a href="2d_cuprate_hubbard_report.md">2D cuprate Hubbard report</a></li>
+            <li><a href="paper_draft.md">Paper draft</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>External project pages</h3>
+          <ul>
+            <li><a href="https://github.com/BramDo/fermi-hubbard-60q-tdvp">GitHub repository</a></li>
+            <li><a href="https://edukaizen.nl/fermi-hubbard-quantum-simulation-project/">Edukaizen 1D project page</a></li>
+            <li><a href="https://edukaizen.nl/fermi-hubbard-2d-cuprate-series/">Edukaizen 2D cuprate series</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        To publish this site on GitHub Pages, set the repository Pages source to
+        <code>Deploy from a branch</code>, branch <code>main</code>, folder <code>/docs</code>.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
